@@ -1,74 +1,74 @@
-# Todo React avançado · Context, hooks e memoization
+# Advanced React to-do · Context, hooks and memoization
 
-Lista de tarefas em **React** que salva os dados no navegador. Foi feita para praticar **Context API**, **hooks customizados** e **memoization** (`useMemo`, `useCallback` e `React.memo`), com testes em **Vitest**.
+A **React** to-do list that saves its data in the browser. It was built to practice the **Context API**, **custom hooks** and **memoization** (`useMemo`, `useCallback` and `React.memo`), with tests in **Vitest**.
 
-Exercício do curso da EBAC sobre React avançado.
+Built as an exercise for the EBAC course module on advanced React. The app's interface is in Portuguese.
 
-## Funcionalidades
+## Features
 
-- Adicionar tarefas de até 200 caracteres, sem aceitar texto só com espaços.
-- Concluir, reabrir e remover tarefas.
-- Filtrar por todas, pendentes e concluídas.
-- Contadores e barra de progresso.
-- Tarefas salvas no `localStorage`, que continuam após recarregar.
-- Recuperação de dados inválidos e aviso quando o armazenamento falha.
-- Tema escuro, layout mobile first e navegação por teclado.
+- Add tasks of up to 200 characters, rejecting text with only spaces.
+- Complete, reopen and delete tasks.
+- Filter by all, pending and done.
+- Counters and a progress bar.
+- Tasks saved in `localStorage`, kept after a reload.
+- Recovery from invalid data and a warning when storage fails.
+- Dark theme, mobile-first layout and keyboard navigation.
 
-## Decisões técnicas
+## Technical decisions
 
-- O `TodoProvider` guarda `todos` e `filter`. Os componentes acessam pelo hook `useTodos`.
-- O texto do formulário fica em estado local, então digitar não atualiza o Context nem renderiza a lista.
-- O hook `useLocalStorage` lê o valor salvo com validação de formato e persiste as mudanças com `useEffect`.
+- `TodoProvider` holds `todos` and `filter`. Components read them through the `useTodos` hook.
+- The form text lives in local state, so typing doesn't update the Context or re-render the list.
+- The `useLocalStorage` hook reads the saved value with format validation and persists changes with `useEffect`.
 
 ### Memoization
 
-- `TodoList` usa `useMemo` para refazer o filtro só quando a lista ou o filtro mudam.
-- `TodoStats` usa `useMemo` para contar as concluídas.
-- `TodoItem` usa `React.memo` e recebe callbacks estáveis com `useCallback`.
-- Ao concluir uma tarefa, só o objeto dela é trocado. As outras mantêm a referência e não renderizam de novo.
+- `TodoList` uses `useMemo` to recompute the filter only when the list or the filter changes.
+- `TodoStats` uses `useMemo` to count the completed tasks.
+- `TodoItem` uses `React.memo` and receives stable callbacks through `useCallback`.
+- Completing a task replaces only that task's object. The others keep their reference and don't re-render.
 
-## Testes
+## Tests
 
-Os testes cobrem adição, conclusão, reabertura, remoção, os três filtros, texto vazio, foco do formulário, persistência após remontar, dados inválidos e `localStorage` indisponível.
+The tests cover adding, completing, reopening and deleting tasks, the three filters, empty text, form focus, persistence after remounting, invalid data and unavailable `localStorage`.
 
-## Tecnologias
+## Tech stack
 
-- React 19 e JavaScript
+- React 19 and JavaScript
 - Vite
-- Vitest, Testing Library e jsdom
-- CSS mobile first
+- Vitest, Testing Library and jsdom
+- Mobile-first CSS
 
-## Como rodar
+## Getting started
 
-Requisitos: Node.js 22.12 ou superior e npm.
+Requirements: Node.js 22.12 or newer and npm.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Abra o endereço que o Vite mostrar (normalmente http://localhost:5173).
+Open the address Vite prints (usually http://localhost:5173).
 
-| Comando | O que faz |
+| Command | What it does |
 |---|---|
-| `npm test` | Roda os testes |
-| `npm run build` | Gera a versão de produção em `dist/` |
-| `npm run preview` | Serve a versão de produção localmente |
+| `npm test` | Runs the tests |
+| `npm run build` | Builds the production version into `dist/` |
+| `npm run preview` | Serves the production version locally |
 
-## Estrutura
+## Project structure
 
 ```text
 src/
-  components/   # formulário, filtros, lista, item e estatísticas
-  context/      # TodoContext, TodoProvider e useTodos
+  components/   # form, filters, list, item and stats
+  context/      # TodoContext, TodoProvider and useTodos
   hooks/        # useLocalStorage
   App.jsx
-  main.jsx      # ponto de entrada com o Provider
-tests/          # testes de comportamento
+  main.jsx      # entry point with the Provider
+tests/          # behavior tests
 ```
 
-## Autor
+## Author
 
-Feito por **Lucas de Oliveira**, desenvolvedor back-end Python.
+Built by **Lucas de Oliveira**, Python back-end developer.
 
-[ilucasoliveira.dev](https://ilucasoliveira.dev) · [LinkedIn](https://www.linkedin.com/in/ilucasoliveira/) · [GitHub](https://github.com/ilucasoliveira)
+[ilucasoliveira.dev](https://ilucasoliveira.dev/en/) · [LinkedIn](https://www.linkedin.com/in/ilucasoliveira/) · [GitHub](https://github.com/ilucasoliveira)
